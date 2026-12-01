@@ -72,6 +72,7 @@ local strings = {
     UI_ACTIVE = "Active",
     UI_INACTIVE = "Inactive",
     UI_TOOLTIP_DELAY_D_D = "Tooltip delay (%d-%d)",
+    UI_CATEGORY_HOVER_DELAY_D_D = "Category hover delay (%d-%d)",
     UI_HIDE_SETTING_GEAR_ICONS = "Hide setting gear icons",
     UI_RIGHT_CLICK_AN_EMOTE_TO_EDIT = "(right-click an emote to edit)",
     UI_WINDOW_BEHAVIOR = "Window Behavior",

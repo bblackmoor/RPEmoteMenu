@@ -166,6 +166,7 @@ addon.BuiltInFonts = {
 addon.DefaultGlobalSettings = {
     hideSettingsGear = false,
     tooltipDelayMs = 350,
+    categoryHoverDelayMs = 250,
     active = true
 }
 
@@ -206,6 +207,7 @@ addon.DefaultThemeSettings = {
 addon.GlobalSettingKeys = {
     "hideSettingsGear",
     "tooltipDelayMs",
+    "categoryHoverDelayMs",
     "active"
 }
 

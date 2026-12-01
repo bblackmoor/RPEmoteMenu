@@ -69,7 +69,23 @@ local function CreateStartupSection(panel, switches, rows)
     gearNote:SetPoint("LEFT", hideSettingsSwitch:GetFrame(), "RIGHT", FIELD_GAP, 0)
     gearNote:SetText(L.UI_RIGHT_CLICK_AN_EMOTE_TO_EDIT)
 
-    return tooltipDelayBox
+    local categoryHoverDelayBox = UI.CreateNumberSetting(panel, {
+        label = string.format(L.UI_CATEGORY_HOVER_DELAY_D_D,
+            limits.categoryHoverDelayMs.min, limits.categoryHoverDelayMs.max),
+        key = "categoryHoverDelayMs",
+        x = 20, y = rows:Next(),
+        minimum = limits.categoryHoverDelayMs.min, maximum = limits.categoryHoverDelayMs.max,
+        getValue = function() return Database.GetGlobalSettings().categoryHoverDelayMs end,
+        applyValue = function(value) Database.GetGlobalSettings().categoryHoverDelayMs = value end,
+        suffix = "ms",
+        controlX = 255,
+        getOwner = Database.GetGlobalSettings,
+        width = 70,
+        controlOffsetY = 4,
+        allowNegative = false,
+    })
+
+    return tooltipDelayBox, categoryHoverDelayBox
 end
 
 -- Fade and minimize behavior.
@@ -321,7 +337,7 @@ local function CreateBehaviorPanel()
     local scrollFrame, panel = Widgets.CreateCanvasScrollBox(container, {step = 40})
     scrollFrame:SetPoint("TOPLEFT", container, "TOPLEFT", 0, 0)
     scrollFrame:SetPoint("BOTTOMRIGHT", container, "BOTTOMRIGHT", -28, 0)
-    panel:SetSize(700, 670)
+    panel:SetSize(700, 700)
     local switches = {}
     local Refresh
 
@@ -345,7 +361,7 @@ local function CreateBehaviorPanel()
     defaultsButton:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, -60)
 
     local rows = UI.CreateRows(panel, 20, -95, 30)
-    local tooltipDelayBox = CreateStartupSection(panel, switches, rows)
+    local tooltipDelayBox, categoryHoverDelayBox = CreateStartupSection(panel, switches, rows)
     local fadeSwitch, fadeDelayBox, inactiveOpacityBox,
         minimizeSelector, iconSizeBox, minimizeLabels, RefreshInactiveControls =
         CreateInactivitySection(panel, switches, rows)
@@ -360,6 +376,7 @@ local function CreateBehaviorPanel()
         fadeSwitch:RefreshValue()
         fadeDelayBox:RefreshValue()
         tooltipDelayBox:RefreshValue()
+        categoryHoverDelayBox:RefreshValue()
         inactiveOpacityBox:RefreshValue()
         minimizeSelector:SetValue(Database.GetProfileSettings().minimizeMode,
             minimizeLabels[Database.GetProfileSettings().minimizeMode] or minimizeLabels.NONE)
@@ -378,7 +395,7 @@ local function CreateBehaviorPanel()
     container.Refresh = Refresh
     container:SetScript("OnShow", Refresh)
     container:SetScript("OnHide", function()
-        for _, control in ipairs({tooltipDelayBox, fadeDelayBox, inactiveOpacityBox,
+        for _, control in ipairs({tooltipDelayBox, categoryHoverDelayBox, fadeDelayBox, inactiveOpacityBox,
             iconSizeBox, positionXBox, positionYBox, heightBox}) do
             control:CancelEdit()
         end

@@ -146,6 +146,7 @@ local function assertControlPosition(key, x, y)
   error(key..' control missing')
 end
 assertControlPosition('tooltipDelayMs',255,-151)
+assertControlPosition('categoryHoverDelayMs',255,-211)
 assertControlPosition('categoryFont',95,-81)
 assertControlPosition('categoryFontSize',160,-121)
 assert(not found['Borders'] and not found['Border color'] and not found['Border style'])

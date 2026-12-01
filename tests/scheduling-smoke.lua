@@ -60,6 +60,7 @@ df.Schedules.NewTimer=saved
 -- Exercise real tooltip owners through their installed native hover events.
 addon.Database.InitializeDatabase()
 addon.Database.GetGlobalSettings().tooltipDelayMs=350
+addon.Database.GetGlobalSettings().categoryHoverDelayMs=0
 addon.Database.GetCategory(2).name='Second'
 addon.MainWindow.CreateMainWindow()
 local owners={}
@@ -95,3 +96,33 @@ Enter(owner); assert(#timers==before and GameTooltip:IsOwned(owner) and GameTool
 Leave(owner)
 assert(#errors==1, 'no unexpected callback errors')
 print('PASS real DF scheduling: coalescing, cancellation, stale delivery, reentrancy, errors, independent callbacks and tooltip ownership')
+
+-- Category hover uses a separate cancellable timer from tooltips.
+local db, main = addon.Database, addon.MainWindow
+db.GetGlobalSettings().categoryHoverDelayMs = 250
+db.GetGlobalSettings().tooltipDelayMs = 0
+owner:Show(); second:Show(); owner.mouseover=true; second.mouseover=true
+main.SetSelectedCategory(owner.categoryIndex)
+main.UpdateMenu()
+Enter(second)
+local hover = timers[#timers]
+assert(hover.delay == 0.25 and db.GetProfileSettings().selectedCategory == owner.categoryIndex)
+Leave(second)
+assert(hover.cancelled)
+Fire(hover)
+assert(db.GetProfileSettings().selectedCategory == owner.categoryIndex)
+Enter(second); hover = timers[#timers]
+Enter(owner); assert(hover.cancelled)
+Fire(hover); assert(db.GetProfileSettings().selectedCategory == owner.categoryIndex)
+Enter(second); hover = timers[#timers]
+Fire(hover)
+assert(db.GetProfileSettings().selectedCategory == second.categoryIndex)
+Leave(second)
+Enter(owner); hover = timers[#timers]
+main.UpdateMenu()
+Fire(hover); assert(db.GetProfileSettings().selectedCategory == second.categoryIndex)
+db.GetGlobalSettings().categoryHoverDelayMs = 0
+Enter(owner)
+assert(db.GetProfileSettings().selectedCategory == owner.categoryIndex)
+Leave(owner)
+print('PASS delayed category hover, cancellation, supersession, refresh and zero-delay behavior')

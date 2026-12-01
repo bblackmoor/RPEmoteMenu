@@ -53,9 +53,9 @@ assert(addon.SettingsUI.CreateSwitch == nil and addon.SettingsUI.CreateIntegerEd
     'unused native widget factories remain retired')
 assert(type(addon.SettingsUI.CreateRows) == 'function'
     and type(addon.SettingsUI.CreateInfoLink) == 'function', 'used native composition helpers missing')
-assert(#controls.Switch == 4 and #controls.IntegerEntry == 7 and #controls.Dropdown == 1 and #controls.Button == 3)
+assert(#controls.Switch == 4 and #controls.IntegerEntry == 8 and #controls.Dropdown == 1 and #controls.Button == 3)
 local login, gear, fade, lock = unpack(controls.Switch)
-local tooltip, delay, opacity, icon, x, y, height = unpack(controls.IntegerEntry)
+local tooltip, hover, delay, opacity, icon, x, y, height = unpack(controls.IntegerEntry)
 local minimize = controls.Dropdown[1]
 local restore, center, reset = unpack(controls.Button)
 for _, count in pairs(calls) do assert(count == 0, 'construction/refresh must not invoke runtime setters') end
@@ -81,12 +81,12 @@ local function Position(control, px, py, width)
     assert(control.frame:GetWidth() == width)
 end
 Position(login, 255, -121, 44); Position(gear, 255, -181, 44)
-Position(fade, 255, -256, 44); Position(lock, 255, -561, 44)
-Position(tooltip, 255, -151, 70); Position(delay, 255, -286, 70)
-Position(opacity, 255, -316, 70); Position(icon, 255, -376, 70)
-Position(x, 255, -491, 80); Position(y, 405, -491, 80); Position(height, 255, -526, 80)
-Position(minimize, 255, -345, 150)
-Position(restore, 16, -60, 170); Position(center, 20, -450, 130); Position(reset, 160, -450, 125)
+Position(fade, 255, -286, 44); Position(lock, 255, -591, 44)
+Position(tooltip, 255, -151, 70); Position(hover, 255, -211, 70); Position(delay, 255, -316, 70)
+Position(opacity, 255, -346, 70); Position(icon, 255, -406, 70)
+Position(x, 255, -521, 80); Position(y, 405, -521, 80); Position(height, 255, -556, 80)
+Position(minimize, 255, -375, 150)
+Position(restore, 16, -60, 170); Position(center, 20, -480, 130); Position(reset, 160, -480, 125)
 -- Every native anchor must reference a frame, never a wrapper handle.
 for _, object in ipairs(native.objects) do
     if object.point and type(object.point[2]) == 'table' then
@@ -105,6 +105,10 @@ Enter(tooltip, '5000'); assert(global.tooltipDelayMs == 1000)
 Enter(tooltip, '-1'); assert(global.tooltipDelayMs == 0)
 Enter(tooltip, '350'); Event(tooltip, 'OnMouseWheel', 1)
 assert(global.tooltipDelayMs == 351)
+assert(global.categoryHoverDelayMs == 250)
+Enter(hover, '5000'); assert(global.categoryHoverDelayMs == 1000)
+Enter(hover, '-1'); assert(global.categoryHoverDelayMs == 0)
+Enter(hover, '400'); assert(global.categoryHoverDelayMs == 400)
 assert(not delay.frame:IsEnabled() and not opacity.frame:IsEnabled() and not minimize.frame:IsEnabled())
 assert(not icon.frame:IsEnabled() and delay.frame.alpha == 0.45 and delay.Label.alpha == 0.45)
 local disabledFadeDelay = profile.fadeDelay
@@ -167,6 +171,7 @@ assert(profile.fadeEnabled and profile.locked and db.GetCategories() == content 
 Type(tooltip, '999'); Click(restore); Event(tooltip, 'OnEnterPressed')
 assert(db.GetGlobalSettings().active == true and login:GetChecked() and activationCalls == 4)
 assert(db.GetGlobalSettings() ~= global and db.GetGlobalSettings().tooltipDelayMs == 350)
+assert(db.GetGlobalSettings().categoryHoverDelayMs == 250 and hover:GetText() == '250')
 assert(profile.fadeEnabled and profile.locked and profile.selectedCategory == 2)
 assert(db.GetCategories() == content and db.GetActiveThemeName() == theme, 'global restore preserves Profile/Theme')
 -- Exercise real selection changes, refresh callbacks and replacement identities.

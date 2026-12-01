@@ -40,6 +40,11 @@ assert(profile.windowOpacity == nil and profile.active == nil)
 local globals = normalize.NormalizeGlobalSettings({active=false,tooltipDelayMs=math.huge,fadeDelay=100})
 assert(globals.active == false and globals.fadeDelay == nil)
 assert(globals.tooltipDelayMs == addon.DefaultGlobalSettings.tooltipDelayMs)
+assert(globals.categoryHoverDelayMs == 250)
+assert(normalize.NormalizeGlobalSettings({categoryHoverDelayMs=0}).categoryHoverDelayMs == 0)
+assert(normalize.NormalizeGlobalSettings({categoryHoverDelayMs=2000}).categoryHoverDelayMs == 1000)
+assert(normalize.NormalizeGlobalSettings({categoryHoverDelayMs=-1}).categoryHoverDelayMs == 0)
+assert(normalize.NormalizeGlobalSettings({categoryHoverDelayMs=123.9}).categoryHoverDelayMs == 123)
 
 -- Headless mutations need no UI, and reset selection still belongs to the data.
 db.InitializeDatabase()

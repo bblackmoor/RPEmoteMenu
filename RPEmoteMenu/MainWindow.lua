@@ -1111,6 +1111,7 @@ GetMenuRenderer = function()
 end
 
 local function CancelRowDrags()
+    GetMenuRenderer().CancelCategoryHover()
     for _, state in pairs({category = categoryDragState, emote = emoteDragState}) do
         state.sourceButton:SetScript("OnUpdate", nil)
         state.sourceButton:SetAlpha(1)
@@ -1122,6 +1123,7 @@ local function CancelRowDrags()
 end
 
 function MainWindow.UpdateMenu(options)
+    GetMenuRenderer().CancelCategoryHover()
     CancelTooltip()
     MainWindow.NotifyActivity()
     -- Typography lays out once after fonts have been applied to all new rows.
@@ -1921,6 +1923,8 @@ function MainWindow.ApplyProfileSettings()
     if not MainFrame then
         return
     end
+
+    GetMenuRenderer().CancelCategoryHover()
 
     -- Stop delayed fades from the previous Profile before applying its
     -- replacement. Window geometry and minimize behavior belong to Profile.

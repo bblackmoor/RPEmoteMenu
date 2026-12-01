@@ -9,6 +9,43 @@ addon.MenuRenderer = {}
 function addon.MenuRenderer.Create(context, view, categoryButtons, buttonsPool)
     local renderer = {}
     local MainWindow = context.window
+    local hoverKey, hoverOwner = {}, nil
+
+    function renderer.CancelCategoryHover(owner)
+        if owner and hoverOwner ~= owner then return end
+        hoverOwner = nil
+        addon.Scheduling.Cancel(hoverKey)
+    end
+
+    local function ScheduleCategoryHover(button)
+        renderer.CancelCategoryHover()
+        if context.IsCategoryDragging() or button.categoryIndex == context.GetSelectedCategory() then return end
+
+        local index = button.categoryIndex
+        local profile = context.GetProfile()
+        local category = context.GetCurrentCategory(index)
+        local limits = addon.SettingDefinitions.limits.categoryHoverDelayMs
+        local delay = math.max(limits.min, math.min(limits.max,
+            tonumber(context.GetGlobalSettings().categoryHoverDelayMs)
+                or addon.DefaultGlobalSettings.categoryHoverDelayMs))
+        hoverOwner = button
+        local function SelectIfStillHovered()
+            hoverOwner = nil
+            if not button.isHovered or not button:IsShown() or not button:IsMouseOver()
+                or context.IsCategoryDragging() or context.GetProfile() ~= profile
+                or profile.hideCategoryPane or context.GetCurrentCategory(index) ~= category
+                or not context.IsCategoryVisible(index) or index == context.GetSelectedCategory() then
+                return
+            end
+            MainWindow.SetSelectedCategory(index)
+            MainWindow.UpdateMenu()
+        end
+        if delay == 0 then
+            SelectIfStillHovered()
+        else
+            addon.Scheduling.Replace(hoverKey, delay / 1000, SelectIfStillHovered)
+        end
+    end
 
     local function ApplyEmoteHoverHighlight(button)
         if not button or not button.HoverHighlight then
@@ -430,12 +467,9 @@ function addon.MenuRenderer.Create(context, view, categoryButtons, buttonsPool)
                 self.isHovered = true
                 if context.IsCategoryDragging() then
                     return
-                elseif self.categoryIndex ~= context.GetSelectedCategory() then
-                    MainWindow.SetSelectedCategory(self.categoryIndex)
-                    MainWindow.UpdateMenu()
-                else
-                    MainWindow.ApplyCategoryHighlight(self, true)
                 end
+                MainWindow.ApplyCategoryHighlight(self, self.categoryIndex == context.GetSelectedCategory())
+                ScheduleCategoryHover(self)
                 context.ScheduleTooltip(self, function()
                     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                     GameTooltip:SetText(self.Text:GetText())
@@ -444,11 +478,16 @@ function addon.MenuRenderer.Create(context, view, categoryButtons, buttonsPool)
             end)
             button:SetScript("OnLeave", function(self)
                 self.isHovered = false
+                renderer.CancelCategoryHover(self)
                 MainWindow.ApplyCategoryHighlight(
                     self,
                     self.categoryIndex == context.GetSelectedCategory()
                 )
                 context.CancelTooltip(self)
+            end)
+            button:SetScript("OnHide", function(self)
+                self.isHovered = false
+                renderer.CancelCategoryHover(self)
             end)
             button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
             button:SetScript("OnClick", function(self, mouseButton)
@@ -459,7 +498,10 @@ function addon.MenuRenderer.Create(context, view, categoryButtons, buttonsPool)
                 end
             end)
             button:RegisterForDrag("LeftButton")
-            button:SetScript("OnDragStart", context.StartCategoryDrag)
+            button:SetScript("OnDragStart", function(self)
+                renderer.CancelCategoryHover()
+                context.StartCategoryDrag(self)
+            end)
             button:SetScript("OnDragStop", context.StopCategoryDrag)
             button:Hide()
 

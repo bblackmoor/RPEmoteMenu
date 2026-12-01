@@ -168,6 +168,10 @@ local function NormalizeGlobalSettings(source)
     result.tooltipDelayMs = math.floor(ClampNumber(
         source.tooltipDelayMs, limits.tooltipDelayMs.min, limits.tooltipDelayMs.max, globalDefaults.tooltipDelayMs
     ))
+    result.categoryHoverDelayMs = math.floor(ClampNumber(
+        source.categoryHoverDelayMs, limits.categoryHoverDelayMs.min,
+        limits.categoryHoverDelayMs.max, globalDefaults.categoryHoverDelayMs
+    ))
 
     return result
 end

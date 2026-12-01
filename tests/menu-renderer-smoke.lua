@@ -58,6 +58,7 @@ CheckBinding('Original', false, true, 1, 2)
 first.emotes[2] = Emote('Edited', true, false)
 main.UpdateMenu()
 CheckBinding('Edited', true, false, 1, 2)
+db.GetGlobalSettings().categoryHoverDelayMs = 0
 enter(category)
 assert(category:GetScript('OnEnter') == enter and db.GetProfileSettings().selectedCategory == 3)
 CheckBinding('Other', true, false, 3, 7)
