@@ -1,3 +1,9 @@
+## 2.3.349 — 2026-12-05
+
+- Update `Media/icon-minimized-64.png`.
+- Update `Media/icon-minimized-64.psd`.
+- Update `RPEmoteMenu/Media/icon-minimized-64.tga`.
+
 ## 2.3.348 — 2026-12-05
 
 - Remove `Media/icon-64.png`.
