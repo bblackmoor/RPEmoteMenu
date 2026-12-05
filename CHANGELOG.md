@@ -1,3 +1,13 @@
+## 2.3.348 — 2026-12-05
+
+- Remove `Media/icon-64.png`.
+- Remove `Media/icon-64.psd`.
+- Remove `Media/icon-64.tga`.
+- Add `Media/icon-minimized-64.png`.
+- Add `Media/icon-minimized-64.psd`.
+- Add `RPEmoteMenu/Media/icon-minimized-64.tga`.
+- Remove `RPEmoteMenu/Media/icon-minimized.tga`.
+
 ## 2.3.0 — 2026-11-27
 
 - Choose separately for each emote’s default and targeted commands whether to send immediately or open a chat draft.
