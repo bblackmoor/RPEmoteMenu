@@ -8,6 +8,20 @@ local UI = addon.SettingsUI
 local Widgets = {}
 addon.SettingsWidgets = Widgets
 
+local displayFonts = setmetatable({}, {__mode = "k"})
+
+local function TrackDisplayFont(font)
+    if font then displayFonts[font] = true end
+end
+
+function Widgets.ScheduleFontRefresh()
+    addon.Scheduling.NextTick("settings-widget-fonts", function()
+        for font in pairs(displayFonts) do
+            addon.WindowTypography.RefreshTemplateFont(font)
+        end
+    end)
+end
+
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local backdrop = {bgFile = WHITE, edgeFile = WHITE, edgeSize = 1}
 local buttonTemplate = {
@@ -243,6 +257,7 @@ function Widgets.CreateButton(parent, text, onClick, width, height)
         function() Notify(handle) end, width or 190, height or 24, text,
         nil, nil, nil, nil, nil, nil, buttonTemplate)
     handle = NewHandle(widget, onClick)
+    TrackDisplayFont(handle.frame:GetFontString())
     function handle:SetText(value) self:Refresh(self.widget.SetText, value) end
     return handle
 end
@@ -259,6 +274,7 @@ function Widgets.CreateLink(parent, text, onClick)
         nil, nil, nil, nil, nil, nil, template)
     handle = NewHandle(widget, onClick)
     widget.widget.text:SetFontObject("GameFontHighlightSmall")
+    TrackDisplayFont(widget.widget.text)
     widget.widget.text:SetTextColor(0.35, 0.7, 1, 1)
     widget.widget:SetWidth(widget.widget.text:GetStringWidth())
     widget.widget:HookScript("OnEnter", function() widget.widget.text:SetTextColor(0.65, 0.85, 1, 1) end)
@@ -356,6 +372,7 @@ function Widgets.CreateTextEntry(parent, getValue, applyValue, options)
     end
     frame:SetAutoFocus(false)
     frame:SetFont(STANDARD_TEXT_FONT, 12, "")
+    TrackDisplayFont(frame)
     frame:SetTextColor(1, 1, 1, 1)
     if options.maxLetters then frame:SetMaxLetters(options.maxLetters) end
     frame:SetScript("OnEditFocusGained", function()
@@ -400,6 +417,7 @@ function Widgets.CreateDialogTextEntry(parent, width, height)
     end
     frame:SetAutoFocus(false)
     frame:SetFont(STANDARD_TEXT_FONT, 12, "")
+    TrackDisplayFont(frame)
     frame:SetTextColor(1, 1, 1, 1)
     frame:SetMaxLetters(0)
     frame:SetMaxBytes(0)
@@ -415,7 +433,9 @@ end
 function Widgets.CreateDialogButton(parent, text, width, height)
     local widget = Framework():CreateButton(Widgets.GetFrame(parent), function() end,
         width, height, text, nil, nil, nil, nil, nil, nil, buttonTemplate)
-    return Widgets.GetFrame(widget)
+    local frame = Widgets.GetFrame(widget)
+    TrackDisplayFont(frame:GetFontString())
+    return frame
 end
 
 -- Measure wrapped native text without its old height cap. Dialogs use this

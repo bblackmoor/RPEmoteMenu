@@ -1780,6 +1780,9 @@ local function InstallWindowScripts()
     MainFrame:SetScript("OnEvent", function(_, event)
         if event == "DISPLAY_SIZE_CHANGED" or event == "UI_SCALE_CHANGED" then
             MainWindow.ScheduleFontRefreshes(true)
+            if addon.SettingsWidgets then
+                addon.SettingsWidgets.ScheduleFontRefresh()
+            end
         end
     end)
     MainFrame:HookScript("OnEnter", function()
