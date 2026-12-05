@@ -4,12 +4,13 @@
 
 **RP Emote Menu** keeps your character’s gestures, habits, and favorite lines a click away in Retail World of Warcraft. Put the standard emotes you use alongside your own dialogue and gestures, group them by category, and give each character their own selection. It’s for roleplayers who want their usual lines handy and different wording when they have someone targeted.
 
-## What’s new in 2.3.0
+## What’s new in 2.3.353
 
-- Choose **Send** separately for default and targeted commands. Send immediately or open an editable chat draft.
-- Fixed Send-enabled chat commands that stayed in the chat box.
-- New Profiles fade after three seconds of inactivity. Existing Profiles keep their saved delay.
-- Hiding or collapsing the menu cancels a drag in progress.
+- Added compatibility with World of Warcraft Retail 12.1.7.
+- Set a category hover delay from 0 to 1,000 ms under Behavior. The default is 250 ms.
+- Fixed an error when WoW restricts access to a target’s name in a custom emote.
+- Updated the minimized menu icon.
+- Fixed settings text sizing when switching display modes or changing UI scale.
 
 ## Features
 
@@ -50,7 +51,7 @@ Hover over a category, then click an emote to use it. Right-click a category or 
 
 | Page | What you can change |
 | --- | --- |
-| Behavior | Activation, tooltip delay, and gear visibility |
+| Behavior | Activation, category hover delay, tooltip delay, and gear visibility |
 | Profiles | Character selection, window position, and idle behavior |
 | Themes | Fonts, colors, opacity, and title-bar placement |
 | Emotes | Categories, default and targeted commands, and Send switches |

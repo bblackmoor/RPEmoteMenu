@@ -1,3 +1,11 @@
+## 2.3.353 — 2026-12-05
+
+- Added compatibility with World of Warcraft Retail 12.1.7.
+- Set a category hover delay from 0 to 1,000 ms under Behavior. The default is 250 ms.
+- Fixed an error when WoW restricts access to a target’s name in a custom emote.
+- Updated the minimized menu icon.
+- Fixed settings text sizing when switching display modes or changing UI scale.
+
 ## 2.3.349 — 2026-12-05
 
 - Update `Media/icon-minimized-64.png`.
