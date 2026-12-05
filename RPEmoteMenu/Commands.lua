@@ -5,14 +5,17 @@ addon.Commands = {}
 local emoteAliases = addon.EmoteAliases
 
 -- COMMAND EXECUTION
-local function GetUnitDisplayName(unit)
+local function GetUnitDisplayName(unit, secretFallback)
     local name = UnitName(unit)
+    if issecretvalue and issecretvalue(name) then
+        return secretFallback or ""
+    end
     return type(name) == "string" and name or ""
 end
 
 local function ReplaceCommandTokens(command)
     local replacements = {
-        ["{target}"] = GetUnitDisplayName("target"),
+        ["{target}"] = GetUnitDisplayName("target", "%t"),
         ["{player}"] = GetUnitDisplayName("player")
     }
 
