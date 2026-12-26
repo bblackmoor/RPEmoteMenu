@@ -70,7 +70,7 @@ function UI.CreateThemeIconColorControls(parent, x, y, inline, getSelectedThemeN
     preview.Icon = preview:CreateTexture(nil, "ARTWORK")
     preview.Icon:SetAllPoints(preview)
     preview.Icon:SetTexture(
-        "Interface\\AddOns\\RPEmoteMenu\\Media\\icon-minimized-64.tga"
+        "Interface\\AddOns\\RPEmoteMenu\\media\\icon-minimized-64.tga"
     )
     previewControl = preview
 

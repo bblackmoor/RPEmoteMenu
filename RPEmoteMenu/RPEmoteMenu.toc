@@ -2,8 +2,8 @@
 ## Title: RP Emote Menu
 ## Notes: Custom roleplay emote menu with Profiles, shared Themes, targeted commands, and JSON sharing.
 ## Author: Brandon Blackmoor <bblackmoor@blackgate.net>
-## Version: 2.3.353
-## IconTexture: Interface\\AddOns\\RPEmoteMenu\\Media\\icon
+## Version: 2.3.354
+## IconTexture: Interface\\AddOns\\RPEmoteMenu\\media\\icon
 ## OptionalDeps: LibSharedMedia-3.0, SharedMedia, LibDFramework-1.0
 ## SavedVariables: RPEmoteMenuDB
 

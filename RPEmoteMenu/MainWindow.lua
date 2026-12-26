@@ -1470,7 +1470,7 @@ local function CreateMinimizedIcon()
     MinimizedIconButton.Icon = MinimizedIconButton:CreateTexture(nil, "ARTWORK")
     MinimizedIconButton.Icon:SetAllPoints(MinimizedIconButton)
     MinimizedIconButton.Icon:SetTexture(
-        "Interface\\AddOns\\RPEmoteMenu\\Media\\icon-minimized-64.tga"
+        "Interface\\AddOns\\RPEmoteMenu\\media\\icon-minimized-64.tga"
     )
     MinimizedIconButton:RegisterForDrag("LeftButton")
     MinimizedIconButton:SetScript("OnEnter", function()

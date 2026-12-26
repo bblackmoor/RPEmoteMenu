@@ -30,7 +30,7 @@ ignore:
   - docs
   - tests
   - scripts
-  - Media
+  - media
   - dist
   - RPEmoteMenu/Libs/README.md
   - RPEmoteMenu/Libs/*/*.toc

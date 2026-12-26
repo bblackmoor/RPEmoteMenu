@@ -1,3 +1,7 @@
+## 2.3.354 — 2026-12-26
+
+- Rename source artwork and addon texture directories to lowercase `media` and update runtime and packaging paths.
+
 ## 2.3.353 — 2026-12-05
 
 - Added compatibility with World of Warcraft Retail 12.1.7.
